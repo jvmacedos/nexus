@@ -1,0 +1,75 @@
+2026-12-19T03:32:01Z env: wrote /src/spike/results/docker/env.csv
+2026-12-19T03:32:01Z run.sh stage=env exit=0
+2026-12-19T03:32:42Z env: wrote /src/spike/results/docker/env.csv
+2026-12-19T03:32:42Z run.sh stage=env exit=0
+2026-12-19T03:32:43Z cargo fetch --locked, outside any timing
+2026-12-19T03:33:11Z calibrate cal-host-20261219T033311Z: cargo build --locked --offline --profile host -p nexus-host
+2026-12-19T03:38:03Z run.sh stage=calibrate exit=0
+2026-12-19T03:38:22Z heavy heavy-none-20261219T033822Z-r1: arm=none workload=host builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T03:42:56Z heavy heavy-none-20261219T033822Z-r1: wall_s=274.57 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T03:42:56Z run.sh stage=heavy exit=0
+2026-12-19T03:45:00Z heavy heavy-none-20261219T034500Z-r1: arm=none workload=host builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T04:00:05Z heavy heavy-none-20261219T040005Z-r1: arm=none workload=host builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T04:12:14Z heavy heavy-none-20261219T040005Z-r1: SPIKE_RUN_MAX_S reached; stopping the builds
+2026-12-19T04:12:22Z heavy heavy-none-20261219T040005Z-r1: wall_s=735.99 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T04:12:22Z run.sh stage=heavy exit=0
+2026-12-19T04:12:54Z heavy heavy-none-20261219T041254Z-r2: arm=none workload=host builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T04:25:43Z heavy heavy-none-20261219T041254Z-r2: SPIKE_RUN_MAX_S reached; stopping the builds
+2026-12-19T04:27:19Z heavy heavy-none-20261219T041254Z-r2: wall_s=864.79 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T04:27:19Z run.sh stage=heavy exit=0
+2026-12-19T04:27:52Z heavy heavy-none-20261219T042752Z-r3: arm=none workload=host builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T04:40:28Z heavy heavy-none-20261219T042752Z-r3: SPIKE_RUN_MAX_S reached; stopping the builds
+2026-12-19T04:40:29Z heavy heavy-none-20261219T042752Z-r3: wall_s=757.20 oom_kill=1 first_kill_s=755.03 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T04:40:29Z run.sh stage=heavy exit=0
+2026-12-19T04:40:39Z calibrate cal-test-20261219T044039Z: cargo test --no-run --locked --offline -p nexus-host
+2026-12-19T04:43:27Z run.sh stage=calibrate exit=0
+2026-12-19T04:43:31Z calibrate cal-more-20261219T044331Z: cargo test --no-run --locked --offline -p nexus-host -p nexus-workbench
+2026-12-19T04:48:44Z run.sh stage=calibrate exit=0
+2026-12-19T04:51:41Z heavy heavy-none-20261219T045141Z-r1: arm=none workload=test builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T05:03:49Z heavy heavy-none-20261219T045141Z-r1: SPIKE_RUN_MAX_S reached; stopping the builds
+2026-12-19T05:04:32Z heavy heavy-none-20261219T045141Z-r1: wall_s=770.90 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T05:04:32Z heavy: the run missed the limit. A container allows one scoped run: run step 2 in a new container with SPIKE_WORKLOAD=more and --arm none --ladder --ladder-step 2
+2026-12-19T05:04:32Z run.sh stage=heavy exit=0
+2026-12-19T05:05:32Z heavy heavy-none-20261219T050532Z-r1: arm=none workload=more builds=3 cap=na tokens=na limit=7059820544
+2026-12-19T05:17:51Z heavy heavy-none-20261219T050532Z-r1: SPIKE_RUN_MAX_S reached; stopping the builds
+2026-12-19T05:17:57Z heavy heavy-none-20261219T050532Z-r1: wall_s=744.20 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T05:17:57Z run.sh stage=heavy exit=6
+2026-12-19T06:46:38Z heavy heavy-static-20261219T064638Z-r1: arm=static workload=host builds=3 cap=1 tokens=na limit=7059820544
+2026-12-19T07:02:09Z heavy heavy-static-20261219T064638Z-r1: wall_s=930.76 oom_kill=1 first_kill_s=919.47 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T07:02:09Z run.sh stage=heavy exit=0
+2026-12-19T07:02:28Z heavy heavy-static-20261219T070228Z-r2: arm=static workload=host builds=3 cap=1 tokens=na limit=7059820544
+2026-12-19T07:17:13Z heavy heavy-static-20261219T070228Z-r2: wall_s=884.35 oom_kill=1 first_kill_s=873.24 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T07:17:13Z run.sh stage=heavy exit=0
+2026-12-19T07:17:35Z heavy heavy-static-20261219T071735Z-r3: arm=static workload=host builds=3 cap=1 tokens=na limit=7059820544
+2026-12-19T07:30:49Z heavy heavy-static-20261219T071735Z-r3: wall_s=793.80 oom_kill=1 first_kill_s=783.20 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T07:30:49Z run.sh stage=heavy exit=0
+2026-12-19T07:31:12Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T07:31:13Z heavy heavy-sched-20261219T073113Z-r1: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T07:31:13Z heavy heavy-sched-20261219T073113Z-r1: wall_s=0.51 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T07:31:13Z run.sh stage=heavy exit=0
+2026-12-19T07:31:15Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T07:31:15Z heavy heavy-sched-20261219T073115Z-r2: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T07:31:15Z heavy heavy-sched-20261219T073115Z-r2: wall_s=0.01 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T07:31:15Z run.sh stage=heavy exit=0
+2026-12-19T07:31:17Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T07:31:17Z heavy heavy-sched-20261219T073117Z-r3: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T07:31:18Z heavy heavy-sched-20261219T073117Z-r3: wall_s=0.50 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T07:31:18Z run.sh stage=heavy exit=0
+2026-12-19T07:31:19Z heavy heavy-mismatch-20261219T073119Z-r1: arm=mismatch workload=host builds=1 cap=1 tokens=na limit=none
+2026-12-19T07:43:02Z heavy heavy-mismatch-20261219T073119Z-r1: wall_s=702.37 oom_kill=0 first_kill_s=none victim=none (none)
+2026-12-19T07:43:02Z run.sh stage=heavy exit=0
+2026-12-19T07:43:04Z heavy heavy-five-20261219T074304Z-r1: arm=five workload=host builds=5 cap=1 tokens=na limit=7059820544
+2026-12-19T07:49:59Z heavy heavy-five-20261219T074304Z-r1: wall_s=414.81 oom_kill=2 first_kill_s=403.68 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T07:49:59Z run.sh stage=heavy exit=0
+2026-12-19T07:51:26Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T07:51:29Z heavy heavy-sched-20261219T075129Z-r1: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T07:58:23Z heavy heavy-sched-20261219T075129Z-r1: wall_s=412.99 oom_kill=1 first_kill_s=402.41 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T07:58:23Z run.sh stage=heavy exit=0
+2026-12-19T07:58:35Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T07:58:35Z heavy heavy-sched-20261219T075835Z-r2: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T08:09:28Z heavy heavy-sched-20261219T075835Z-r2: wall_s=652.65 oom_kill=1 first_kill_s=642.06 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T08:09:28Z run.sh stage=heavy exit=0
+2026-12-19T08:09:52Z heavy: sched arm variable CARGO_MAKEFLAGS from winner_row
+2026-12-19T08:09:52Z heavy heavy-sched-20261219T080952Z-r3: arm=sched workload=host builds=3 cap=na tokens=0 limit=7059820544
+2026-12-19T08:24:30Z heavy heavy-sched-20261219T080952Z-r3: wall_s=877.48 oom_kill=2 first_kill_s=866.90 victim=rustc (nexus-workbench) (cargo_log)
+2026-12-19T08:24:30Z run.sh stage=heavy exit=0

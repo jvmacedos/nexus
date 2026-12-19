@@ -1,0 +1,8 @@
+kind,name,state,evidence
+note,absent,absent,docker-make43/agent_env.csv
+note,absent,absent,docker-make44/agent_env.csv
+trigger,cargo_no_fifo,clear,winner wsl=CARGO_MAKEFLAGS; docker-make43=CARGO_MAKEFLAGS; docker-make44=CARGO_MAKEFLAGS; join and pool rows passed 6; untestable 0
+trigger,agent_drops_var,clear,claude: shell sees the variable; codex unverified (not installed); opencode unverified (not installed)
+trigger,no_safe_proof,clear,safe: cgroup; env+fd; wrong in some case: env; fd; pgrp
+info,empty_pool_one_job,yes,9 empty rows; 9 with overlap 1 and pass
+fallback,verdict,no,cargo_no_fifo clear; agent_drops_var clear; no_safe_proof clear

@@ -1,0 +1,30 @@
+run_id,arm,run_idx,workload,builds,jobs_env,cap,cap_note,tokens,limit_bytes,limit_source,reserve_bytes,per_job_peak_bytes,wall_s,first_kill_s,oom_kill,victim,victim_source,cargo_failures,memory_peak,stopped_after_kill,ladder_step,scope_mode,peak_basis,notes
+fitcheck-20261219T040005Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-none-20261219T040005Z-r1,none,1,host,3,unset,na,na,na,7059820544,person,1093480448,3297562624,735.99,none,0,none,none,3,7059820544,0,0,container,max_rss,timed_out=1
+fitcheck-20261219T041254Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-none-20261219T041254Z-r2,none,2,host,3,unset,na,na,na,7059820544,person,1093480448,3297562624,864.79,none,0,none,none,3,7059824640,0,0,container,max_rss,timed_out=1
+fitcheck-20261219T042752Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-none-20261219T042752Z-r3,none,3,host,3,unset,na,na,na,7059820544,person,1093480448,3297562624,757.20,755.03,1,rustc (nexus-workbench),cargo_log,3,7059820544,0,0,container,max_rss,timed_out=1
+fitcheck-20261219T045141Z,fitcheck,0,test,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=1507 budget_s=6300 verdict=fits
+heavy-none-20261219T045141Z-r1,none,1,test,3,unset,na,na,na,7059820544,person,1093480448,3070025728,770.90,none,0,none,none,3,7059820544,0,1,container,max_rss,timed_out=1
+fitcheck-20261219T050532Z,fitcheck,0,more,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2814 budget_s=6300 verdict=fits
+heavy-none-20261219T050532Z-r1,none,1,more,3,unset,na,na,na,7059820544,person,1093480448,2948243456,744.20,none,0,none,none,3,7059820544,0,2,container,max_rss,timed_out=1
+fitcheck-20261219T064638Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-static-20261219T064638Z-r1,static,1,host,3,1,1,clamped_to_1,na,7059820544,person,1093480448,3297562624,930.76,919.47,1,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,cap_sum=5966340096/9892687872
+fitcheck-20261219T070228Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-static-20261219T070228Z-r2,static,2,host,3,1,1,clamped_to_1,na,7059820544,person,1093480448,3297562624,884.35,873.24,1,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,cap_sum=5966340096/9892687872
+fitcheck-20261219T071734Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-static-20261219T071735Z-r3,static,3,host,3,1,1,clamped_to_1,na,7059820544,person,1093480448,3297562624,793.80,783.20,1,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,cap_sum=5966340096/9892687872
+fitcheck-20261219T073112Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+fitcheck-20261219T073115Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+fitcheck-20261219T073117Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+fitcheck-20261219T073119Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-mismatch-20261219T073119Z-r1,mismatch,1,host,1,1,1,clamped_to_1,na,none,na,1093480448,3297562624,702.37,none,0,none,none,0,4384747520,0,0,container,max_rss,cap_sum=5966340096/9892687872
+fitcheck-20261219T074304Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-five-20261219T074304Z-r1,five,1,host,5,1,1,clamped_to_1,na,7059820544,person,1093480448,3297562624,414.81,403.68,2,rustc (nexus-workbench),cargo_log,5,7059820544,1,0,container,max_rss,cap_sum=5966340096/9892687872
+fitcheck-20261219T075126Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-sched-20261219T075129Z-r1,sched,1,host,3,jobserver,na,na,0,7059820544,person,1093480448,3297562624,412.99,402.41,1,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,var=CARGO_MAKEFLAGS var_source=winner_row proof=env+fd signal=poll
+fitcheck-20261219T075835Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-sched-20261219T075835Z-r2,sched,2,host,3,jobserver,na,na,0,7059820544,person,1093480448,3297562624,652.65,642.06,1,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,var=CARGO_MAKEFLAGS var_source=winner_row proof=env+fd signal=poll
+fitcheck-20261219T080951Z,fitcheck,0,host,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,na,demo_est_s=2628 budget_s=6300 verdict=fits
+heavy-sched-20261219T080952Z-r3,sched,3,host,3,jobserver,na,na,0,7059820544,person,1093480448,3297562624,877.48,866.90,2,rustc (nexus-workbench),cargo_log,3,7059820544,1,0,container,max_rss,var=CARGO_MAKEFLAGS var_source=winner_row proof=env+fd signal=poll

@@ -1,0 +1,55 @@
+2026-12-19T02:04:13Z cargo fetch --locked, outside any timing
+2026-12-19T02:04:24Z calibrate cal-host-20261219T020424Z: cargo build --locked --offline --profile host -p nexus-host
+2026-12-19T02:08:55Z run.sh stage=calibrate exit=0
+2026-12-19T02:12:12Z env: wrote ~/nexus/spike/results/wsl/env.csv
+2026-12-19T02:12:12Z run.sh stage=env exit=0
+2026-12-19T02:12:59Z calibrate cal-host-20261219T021259Z: cargo build --locked --offline --profile host -p nexus-host
+2026-12-19T02:17:46Z run.sh stage=calibrate exit=0
+2026-12-19T02:29:52Z run.sh stage=protocol exit=1
+2026-12-19T02:29:52Z protocol: rig built; make 4.4.1, cargo 1.97.1
+2026-12-19T02:29:52Z protocol: case baseline
+2026-12-19T02:29:53Z protocol: case join
+2026-12-19T02:30:05Z protocol: case empty
+2026-12-19T02:30:47Z protocol: case tokens1
+2026-12-19T02:31:03Z protocol: case flags
+2026-12-19T02:31:34Z protocol: case kill9
+2026-12-19T02:31:34Z case proofs not defined yet
+2026-12-19T02:31:34Z case signal not defined yet
+2026-12-19T02:31:34Z case cgroup_per_session not defined yet
+2026-12-19T02:31:35Z case pool not defined yet
+2026-12-19T02:31:35Z case matrix not defined yet
+2026-12-19T02:31:35Z protocol: 17 rows, 0 fail, 0 untestable
+2026-12-19T02:31:35Z run.sh stage=protocol exit=0
+2026-12-19T02:46:39Z protocol: rig built; make GNU Make 4.4.1, cargo 1.97.1
+2026-12-19T02:46:39Z protocol: case proofs
+2026-12-19T02:46:41Z protocol: case signal
+2026-12-19T02:46:43Z protocol: case cgroup_per_session
+2026-12-19T02:46:43Z protocol: 20 rows, 0 fail, 0 untestable
+2026-12-19T02:46:43Z run.sh stage=protocol exit=0
+2026-12-19T02:46:56Z protocol: rig built; make GNU Make 4.4.1, cargo 1.97.1
+2026-12-19T02:46:56Z protocol: case pool
+2026-12-19T02:47:01Z protocol: 21 rows, 0 fail, 0 untestable
+2026-12-19T02:47:01Z run.sh stage=protocol exit=0
+2026-12-19T02:55:28Z protocol: rig built; make GNU Make 4.4.1, cargo 1.97.1
+2026-12-19T02:55:28Z protocol: case baseline
+2026-12-19T02:55:30Z protocol: case join
+2026-12-19T02:55:41Z protocol: case empty
+2026-12-19T02:56:20Z protocol: case tokens1
+2026-12-19T02:56:35Z protocol: case flags
+2026-12-19T02:57:06Z protocol: case kill9
+2026-12-19T02:57:06Z protocol: case proofs
+2026-12-19T02:57:08Z protocol: case signal
+2026-12-19T02:57:10Z protocol: case cgroup_per_session
+2026-12-19T02:57:10Z protocol: case pool
+2026-12-19T02:57:15Z protocol: case matrix
+2026-12-19T02:59:36Z protocol: 57 rows, 0 fail, 0 untestable
+2026-12-19T02:59:36Z run.sh stage=protocol exit=0
+2026-12-19T03:04:42Z protocol: rig built; make GNU Make 4.4.1, cargo 1.97.1
+2026-12-19T03:04:42Z protocol: case matrix
+2026-12-19T03:07:30Z protocol: 64 rows, 0 fail, 0 untestable
+2026-12-19T03:07:30Z run.sh stage=protocol exit=0
+2026-12-19T11:02:29Z claude env done
+2026-12-19T11:03:40Z claude carry done
+2026-12-19T11:05:37Z claude count done
+2026-12-19T11:07:39Z codex env: not installed
+2026-12-19T11:07:40Z opencode env: not installed

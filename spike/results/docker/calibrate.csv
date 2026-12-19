@@ -1,0 +1,4 @@
+run_id,workload,cpus,jobs_env,wall_s,exit,oom_kill,memory_peak,memory_max,anon_max_sampled,per_job_peak_bytes,link_peak_bytes,scope_mode,command,peak_basis
+cal-host-20261219T033311Z,host,4,unset,291.89,0,0,5714808832,max,3508420608,3297562624,3490271232,container,cargo build --locked --offline --profile host -p nexus-host,max_rss
+cal-test-20261219T044039Z,test,4,unset,167.42,0,0,7372525568,max,3257212928,3070025728,3146133504,container,cargo test --no-run --locked --offline -p nexus-host,max_rss
+cal-more-20261219T044331Z,more,4,unset,312.57,0,0,7575244800,max,5722562560,2948243456,4061126656,container,cargo test --no-run --locked --offline -p nexus-host -p nexus-workbench,max_rss

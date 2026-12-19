@@ -1,0 +1,10 @@
+t,event,child,free,lent_child,lent_total,detail
+0.000,start,0,2,0,0,
+0.000,start,1,2,0,0,
+0.000,lend,0,1,1,1,
+0.051,lend,1,0,1,2,
+4.776,exit,0,0,1,2,code=0
+4.776,reclaim,0,1,0,1,proof=env+fd scans=1 credited=1
+4.826,exit,1,1,1,1,code=0
+4.826,reclaim,1,2,0,0,proof=env+fd scans=1 credited=1
+4.876,done,na,2,na,0,

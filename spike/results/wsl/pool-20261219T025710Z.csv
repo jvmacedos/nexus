@@ -1,0 +1,11 @@
+t,event,child,free,lent_child,lent_total,detail
+0.041,start,0,2,0,0,
+0.061,start,1,2,0,0,
+0.061,lend,0,1,1,1,
+0.112,lend,1,0,1,2,
+4.928,exit,0,0,1,2,code=0
+4.928,reclaim,0,1,0,1,proof=cgroup scans=1 credited=1
+4.928,lend,1,0,2,2,
+5.079,exit,1,0,2,2,code=0
+5.079,reclaim,1,2,0,0,proof=cgroup scans=1 credited=2
+5.129,done,na,2,na,0,

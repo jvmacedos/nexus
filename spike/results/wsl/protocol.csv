@@ -1,0 +1,65 @@
+scenario,var,flags,make_version,tokens,max_overlap,expected_max,joined,warning,exit,result,cargo_version,notes
+baseline,none,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,none,8,>=4,na,none,0,pass,1.97.1,no jobserver variable
+join,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,returned=2 max bound serve_exit=0 modes=700/600
+join,MAKEFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,returned=2 max bound serve_exit=0 modes=700/600
+join,MFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,returned=2 max bound serve_exit=0 modes=700/600
+empty,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,0,1,1,yes,none,0,pass,1.97.1,returned=0 exact bound serve_exit=0 modes=700/600
+empty,MAKEFLAGS,none,GNU Make 4.4.1,0,1,1,yes,none,0,pass,1.97.1,returned=0 exact bound serve_exit=0 modes=700/600
+empty,MFLAGS,none,GNU Make 4.4.1,0,1,1,yes,none,0,pass,1.97.1,returned=0 exact bound serve_exit=0 modes=700/600
+tokens1,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+tokens1,MAKEFLAGS,none,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+tokens1,MFLAGS,none,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,CARGO_MAKEFLAGS,-j 8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,CARGO_MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,MAKEFLAGS,-j 8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,MFLAGS,-j 8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+flags,MFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,1,2,2,yes,none,0,pass,1.97.1,returned=1 max bound serve_exit=0 modes=700/600
+kill9,na,none,GNU Make 4.4.1,4,na,na,na,na,0,pass,1.97.1,held=yes returned=2 lost=2 holder_exit=137
+proof_choice,cgroup,none,GNU Make 4.4.1,na,na,na,na,na,na,pass,1.97.1,sidecar=proofs.csv; pgrp=wrong env=wrong fd=wrong cgroup=ok(0.00 ms) env+fd=ok(3.07 ms); scope_mode=systemd
+signal_choice,poll,none,GNU Make 4.4.1,na,na,na,na,na,0,pass,1.97.1,sidecar=fifo_signal.csv; poll=ok fionread=ok; median latency ms: poll 50ms tick 26.66; poll 1ms tick 0.57; fionread 50ms tick 26.47; fionread 1ms tick 0.65
+cgroup_per_session,na,none,GNU Make 4.4.1,na,na,na,na,na,na,info,1.97.1,the nexus-host unit has no Delegate= line (crates/nexus-cloud/scripts/cloud-image-install.sh:87 is its [Service] section). One cgroup per session made by the host itself needs Delegate=yes in that unit. That unit is a protected path: the cloud list at docs/engineering/rules.md:9 names crates/nexus-cloud. The other way is a systemd-run --user --scope wrapper at the session spawn site crates/nexus-workbench/src/lib.rs:7015 (tied_spawn::spawn_tied). The protected list does not name that file: it names crates/nexus-workbench/src/cloud_agent/ only. This row is read from the code and not measured. Whether the user manager is reachable from the unit on a cloud machine is not checked.
+pool,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,2,4,4,yes,none,0,pass,1.97.1,budget=2 free=2 lent_total=0 reclaimed=3 quarantined=0; proof=cgroup signal=poll; sidecar=pool-20261219T025710Z.csv
+matrix,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=2 default_overlap=4
+matrix,CARGO_MAKEFLAGS,-j 8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=2 default_overlap=8
+matrix,CARGO_MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=2 default_overlap=8
+matrix_make,CARGO_MAKEFLAGS,m1,GNU Make 4.4.1,2,4,na,na,na,0,pass,1.97.1,returned=2 stderr1=none
+matrix_make,CARGO_MAKEFLAGS,m2,GNU Make 4.4.1,2,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=2 stderr1=none
+matrix_make,CARGO_MAKEFLAGS,m3,GNU Make 4.4.1,2,1,na,na,na,0,pass,1.97.1,returned=2 stderr1=none
+matrix,MAKEFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MAKEFLAGS order=match hypothesis=MAKEFLAGS returned=2 default_overlap=4
+matrix,MAKEFLAGS,-j 8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MAKEFLAGS order=match hypothesis=MAKEFLAGS returned=2 default_overlap=8
+matrix,MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MAKEFLAGS order=match hypothesis=MAKEFLAGS returned=2 default_overlap=8
+matrix_make,MAKEFLAGS,m1,GNU Make 4.4.1,2,4,na,na,na,0,pass,1.97.1,returned=2 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,MAKEFLAGS,m2,GNU Make 4.4.1,2,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=2 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,MAKEFLAGS,m3,GNU Make 4.4.1,2,3,na,na,na,0,pass,1.97.1,returned=2 stderr1=none
+matrix,MFLAGS,none,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MFLAGS order=match hypothesis=MFLAGS returned=2 default_overlap=4
+matrix,MFLAGS,-j 8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MFLAGS order=match hypothesis=MFLAGS returned=2 default_overlap=8
+matrix,MFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,2,3,3,yes,none,0,pass,1.97.1,used=MFLAGS order=match hypothesis=MFLAGS returned=2 default_overlap=8
+matrix_make,MFLAGS,m1,GNU Make 4.4.1,2,4,na,na,na,0,pass,1.97.1,returned=2 stderr1=none
+matrix_make,MFLAGS,m2,GNU Make 4.4.1,2,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=2 stderr1=none
+matrix_make,MFLAGS,m3,GNU Make 4.4.1,2,1,na,na,na,0,pass,1.97.1,returned=2 stderr1=none
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS,none,GNU Make 4.4.1,0/3,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3 default_overlap=4
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS,-j 8,GNU Make 4.4.1,0/3,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3 default_overlap=8
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,0/3,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3 default_overlap=8
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS,m1,GNU Make 4.4.1,0/3,4,na,na,na,0,pass,1.97.1,returned=0/3 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS,m2,GNU Make 4.4.1,0/3,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=0/3 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS,m3,GNU Make 4.4.1,0/3,4,na,na,na,0,pass,1.97.1,returned=0/3 stderr1=none
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,none,GNU Make 4.4.1,0/3/6,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3/6 default_overlap=4
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,-j 8,GNU Make 4.4.1,0/3/6,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3/6 default_overlap=8
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,0/3/6,1,1,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=0/3/6 default_overlap=8
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,m1,GNU Make 4.4.1,0/3/6,4,na,na,na,0,pass,1.97.1,returned=0/3/6 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,m2,GNU Make 4.4.1,0/3/6,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=0/3/6 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS+MFLAGS,m3,GNU Make 4.4.1,0/3/6,4,na,na,na,0,pass,1.97.1,returned=0/3/6 stderr1=none
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS=-k,none,GNU Make 4.4.1,6,7,7,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=6 default_overlap=4
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS=-k,-j 8,GNU Make 4.4.1,6,7,7,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=6 default_overlap=8
+matrix,CARGO_MAKEFLAGS+MAKEFLAGS=-k,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,6,7,7,yes,none,0,pass,1.97.1,used=CARGO_MAKEFLAGS order=match hypothesis=CARGO_MAKEFLAGS returned=6 default_overlap=8
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS=-k,m1,GNU Make 4.4.1,6,4,na,na,na,0,pass,1.97.1,returned=6 stderr1=none
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS=-k,m2,GNU Make 4.4.1,6,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=6 stderr1=none
+matrix_make,CARGO_MAKEFLAGS+MAKEFLAGS=-k,m3,GNU Make 4.4.1,6,1,na,na,na,0,pass,1.97.1,returned=6 stderr1=none
+matrix,CARGO_MAKEFLAGS=empty+MAKEFLAGS,none,GNU Make 4.4.1,6,4,na,yes,none,0,pass,1.97.1,used=none order=match hypothesis=none returned=6 default_overlap=4
+matrix,CARGO_MAKEFLAGS=empty+MAKEFLAGS,-j 8,GNU Make 4.4.1,6,8,na,yes,none,0,pass,1.97.1,used=none order=match hypothesis=none returned=6 default_overlap=8
+matrix,CARGO_MAKEFLAGS=empty+MAKEFLAGS,CARGO_BUILD_JOBS=8,GNU Make 4.4.1,6,8,na,yes,none,0,pass,1.97.1,used=none order=match hypothesis=none returned=6 default_overlap=8
+matrix_make,CARGO_MAKEFLAGS=empty+MAKEFLAGS,m1,GNU Make 4.4.1,6,4,na,na,na,0,pass,1.97.1,returned=6 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS=empty+MAKEFLAGS,m2,GNU Make 4.4.1,6,4,na,yes,none,0,pass,1.97.1,cargo_exit=0 returned=6 stderr1=make: warning: -j4 forced in submake: resetting jobserver mode.
+matrix_make,CARGO_MAKEFLAGS=empty+MAKEFLAGS,m3,GNU Make 4.4.1,6,4,na,na,na,0,pass,1.97.1,returned=6 stderr1=none
+winner,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,na,na,na,na,na,na,pass,1.97.1,source=matrix

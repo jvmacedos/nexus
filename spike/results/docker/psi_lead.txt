@@ -1,0 +1,14 @@
+first oom_kill at t=40927.40
+some avg10 >=  1: lead 465.3 s
+some avg10 >=  5: lead 462.8 s
+some avg10 >= 10: lead 426.7 s
+some avg10 >= 20: lead 426.7 s
+some avg10 >= 40: lead 426.7 s
+some total > 0: lead 620.2 s
+anon >= 70% of limit: lead 475.7 s
+anon >= 80% of limit: lead 470.8 s
+anon >= 85% of limit: lead 469.3 s
+anon >= 90% of limit: lead 467.7 s
+anon >= 95% of limit: lead 465.6 s
+max anon before the kill: 6686 MiB
+PSI moves before the kill: yes

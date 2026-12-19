@@ -1,0 +1,11 @@
+t,event,child,free,lent_child,lent_total,detail
+0.000,start,0,0,0,0,
+0.000,start,1,0,0,0,
+0.001,start,2,0,0,0,
+404.087,exit,2,0,0,0,code=101
+404.285,reclaim,2,0,0,0,proof=env+fd scans=1 credited=0
+412.512,exit,0,0,0,0,code=signal
+412.512,reclaim,0,0,0,0,proof=env+fd scans=1 credited=0
+412.512,exit,1,0,0,0,code=signal
+412.512,reclaim,1,0,0,0,proof=env+fd scans=1 credited=0
+412.562,done,na,0,na,0,

@@ -1,0 +1,20 @@
+# Throwaway test jobserver of the build-pool spike (D-16). It proves the jobserver protocol and is not Phase 4 code.
+#
+# The empty [workspace] table keeps cargo from treating this crate as a member of the Nexus workspace.
+# The workspace lint `unsafe_code = "forbid"` is therefore not inherited: main.rs sets `deny(unsafe_code)`, and
+# fifo.rs holds the one `allow` (see fifo::fionread).
+[package]
+name = "spike-jobserver"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+# nix is the version the root Cargo.lock pins. Plan 03 needs the signal, process and poll features, so all five are
+# listed now and the manifest and the lock stay unchanged there.
+[dependencies]
+nix = { version = "=0.31.3", default-features = false, features = ["fs", "poll", "signal", "process", "ioctl"] }
+
+[profile.release]
+debug = false

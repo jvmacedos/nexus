@@ -1,0 +1,19 @@
+2026-12-19T02:55:12Z run.sh stage=preflight exit=0
+2026-12-19T03:00:11Z protocol: rig built; make GNU Make 4.3, cargo 1.97.1
+2026-12-19T03:00:11Z protocol: case baseline
+2026-12-19T03:00:13Z protocol: case join
+2026-12-19T03:00:24Z protocol: case empty
+2026-12-19T03:00:51Z protocol: case tokens1
+2026-12-19T03:01:06Z protocol: case flags
+2026-12-19T03:01:35Z protocol: case kill9
+2026-12-19T03:01:35Z protocol: case proofs
+2026-12-19T03:01:36Z protocol: case signal
+2026-12-19T03:01:39Z protocol: case cgroup_per_session
+2026-12-19T03:01:39Z protocol: case pool
+2026-12-19T03:01:43Z protocol: case matrix
+2026-12-19T03:03:47Z protocol: 57 rows, 0 fail, 0 untestable
+2026-12-19T03:03:47Z run.sh stage=protocol exit=0
+2026-12-19T03:07:31Z protocol: rig built; make GNU Make 4.3, cargo 1.97.1
+2026-12-19T03:07:31Z protocol: case matrix
+2026-12-19T03:09:50Z protocol: 64 rows, 4 fail, 0 untestable
+2026-12-19T03:09:50Z run.sh stage=protocol exit=0

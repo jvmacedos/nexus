@@ -1,0 +1,14 @@
+2026-12-19T03:10:59Z protocol: rig built; make GNU Make 4.4.1, cargo 1.97.1
+2026-12-19T03:10:59Z protocol: case baseline
+2026-12-19T03:11:01Z protocol: case join
+2026-12-19T03:11:12Z protocol: case empty
+2026-12-19T03:11:40Z protocol: case tokens1
+2026-12-19T03:11:54Z protocol: case flags
+2026-12-19T03:12:23Z protocol: case kill9
+2026-12-19T03:12:23Z protocol: case proofs
+2026-12-19T03:12:25Z protocol: case signal
+2026-12-19T03:12:27Z protocol: case cgroup_per_session
+2026-12-19T03:12:27Z protocol: case pool
+2026-12-19T03:12:32Z protocol: case matrix
+2026-12-19T03:14:55Z protocol: 64 rows, 0 fail, 0 untestable
+2026-12-19T03:14:55Z run.sh stage=protocol exit=0

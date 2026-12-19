@@ -1,0 +1,4 @@
+scenario,var,flags,make_version,tokens,max_overlap,expected_max,joined,warning,exit,result,cargo_version,notes
+join,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,2,8,3,no,failed to connect to jobserver,0,fail,1.97.1,fixture: cargo ignores the fifo
+empty,CARGO_MAKEFLAGS,none,GNU Make 4.4.1,0,8,1,no,failed to connect to jobserver,0,fail,1.97.1,fixture: cargo ignores the fifo
+winner,none,none,GNU Make 4.4.1,na,na,na,na,na,na,fail,1.97.1,source=fixture

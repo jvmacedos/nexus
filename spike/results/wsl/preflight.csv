@@ -1,0 +1,8 @@
+key,value
+scope_mode,systemd
+user_controllers,cpu memory pids
+probe_memory_max,268435456
+oom_policy,supported
+env_passthrough,ok
+systemd_version,systemd 259 (259.5-0ubuntu3.4)
+sudo_used,no

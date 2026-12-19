@@ -1,0 +1,7 @@
+agent,mode,var,verified,seen_in_shell,max_cargo_top,max_cargo_all,cargo_jobserver_warning,method,notes
+claude,env,CARGO_MAKEFLAGS,yes,yes,na,na,na,launch-env,known site; untested: terminal PASSED allowlist in nexus-workbench process.rs drops host CARGO_* variables
+claude,carry,CARGO_MAKEFLAGS,yes,yes,na,na,na,settings-env,VAR kept out of the launch environment
+claude,carry,CARGO_MAKEFLAGS,yes,yes,na,na,na,bash-env,VAR kept out of the launch environment
+claude,count,CARGO_MAKEFLAGS,yes,na,1,1,no,launch-env,samples=97 every 100 ms; lower bound from one run of one task; serve returned=2 of 2 tokens
+codex,env,CARGO_MAKEFLAGS,no,na,na,na,na,launch-env,unverified: not installed
+opencode,env,CARGO_MAKEFLAGS,no,na,na,na,na,launch-env,unverified: not installed

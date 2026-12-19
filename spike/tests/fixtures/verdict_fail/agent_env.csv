@@ -1,0 +1,5 @@
+agent,mode,var,verified,seen_in_shell,max_cargo_top,max_cargo_all,cargo_jobserver_warning,method,notes
+claude,env,CARGO_MAKEFLAGS,yes,no,na,na,na,launch-env,fixture: the shell drops the variable
+claude,carry,CARGO_MAKEFLAGS,yes,no,na,na,na,settings-env,fixture: VAR kept out of the launch environment
+claude,carry,CARGO_MAKEFLAGS,yes,no,na,na,na,bash-env,fixture: VAR kept out of the launch environment
+codex,env,CARGO_MAKEFLAGS,no,na,na,na,na,launch-env,unverified: not installed

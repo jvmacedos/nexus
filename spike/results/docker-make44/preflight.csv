@@ -1,0 +1,8 @@
+key,value
+scope_mode,container
+user_controllers,na
+probe_memory_max,max
+oom_policy,na
+env_passthrough,direct
+systemd_version,absent
+sudo_used,no
