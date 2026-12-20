@@ -9,8 +9,12 @@
 //! The app writes a snapshot every few seconds to a log that rotates ([`recorder`]). After a freeze,
 //! `nexus-desktop-gpui resources --log` reads that log back and shows which role grew and which resource ran out.
 //! Only Linux has a process table to read today; elsewhere [`Sampler::sample`] returns an error.
+//!
+//! [`cgroup`] and [`budget`] turn this process's cgroup v2 memory limit into the number of build jobs that fit.
 
 pub mod breakdown;
+pub mod budget;
+pub mod cgroup;
 mod classify;
 pub mod cli;
 pub mod disk;
