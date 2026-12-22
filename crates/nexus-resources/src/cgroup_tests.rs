@@ -145,3 +145,12 @@ fn only_not_found_means_a_missing_file() {
         io::ErrorKind::PermissionDenied
     );
 }
+
+#[test]
+fn a_cgroup_name_keeps_its_trailing_space() {
+    let memory_max = files(&[("/agents/run ", "7059820544\n")]);
+    assert_eq!(
+        memory_limit("0::/agents/run \n", true, memory_max, MEM_TOTAL),
+        Some(7_059_820_544)
+    );
+}

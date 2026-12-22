@@ -29,7 +29,10 @@ pub fn memory_limit(
     if memory_on_v1 {
         return None;
     }
-    let path = self_cgroup.lines().find_map(|line| line.strip_prefix("0::"))?.trim();
+    // Linux writes the cgroup name verbatim. Only the newline ends it.
+    let path = self_cgroup
+        .split_terminator('\n')
+        .find_map(|line| line.strip_prefix("0::"))?;
     // A `..` component means the process sits outside its cgroup namespace, so the walk would leave the namespace root.
     if !path.starts_with('/') || path.split('/').any(|component| component == "..") {
         return None;
