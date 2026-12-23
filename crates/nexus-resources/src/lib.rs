@@ -10,7 +10,7 @@
 //! `nexus-desktop-gpui resources --log` reads that log back and shows which role grew and which resource ran out.
 //! Only Linux has a process table to read today; elsewhere [`Sampler::sample`] returns an error.
 //!
-//! [`cgroup`] and [`budget`] turn this process's cgroup v2 memory limit into the number of build jobs that fit.
+//! [`cgroup`] and [`budget`] turn this process's cgroup v2 memory limit and use into the number of build jobs that fit.
 
 pub mod breakdown;
 pub mod budget;
